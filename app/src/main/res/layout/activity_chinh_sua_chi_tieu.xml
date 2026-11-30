@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/edtSuaTen332"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Tên khoản chi"
+        android:inputType="textCapSentences" />
+    <EditText
+        android:id="@+id/edtSuaSoTien332"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Số tiền"
+        android:inputType="numberDecimal" />
+    <EditText
+        android:id="@+id/edtSuaGhiChu332"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ghi chú"
+        android:inputType="textMultiLine" />
+    <Button
+        android:id="@+id/btnLuu332"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="LƯU CHỈNH SỬA" />
+    <Button
+        android:id="@+id/btnHuy332"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="HỦY CHỈNH SỬA" />
+</LinearLayout>

@@ -31,5 +31,10 @@
         android:layout_height="wrap_content"
         android:text="QUAY LẠI"
         android:layout_marginTop="24dp" />
+    <Button
+        android:id="@+id/btnChinhSua332"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CHỈNH SỬA KHOẢN CHI" />
 
 </LinearLayout>
