@@ -58,6 +58,9 @@ class ChiTietChiTieuActivity : AppCompatActivity() {
         binding.tvTenKhoanChi332.text = "Tên: $tenKhoanChi_332"
         binding.tvSoTien332.text = "Số tiền: $soTien_332 VNĐ"
         binding.tvGhiChu332.text = "Ghi chú: $ghiChu_332"
+        val daThanhToan_332 = intent.getBooleanExtra("DA_THANH_TOAN", false)
+        binding.tvTrangThai332.text =
+            if (daThanhToan_332) "Đã thanh toán" else "Chưa thanh toán"
     }
 
 
@@ -69,6 +72,11 @@ class ChiTietChiTieuActivity : AppCompatActivity() {
         hienThiChiTiet_332()
 
         binding.btnQuayLai332.setOnClickListener {
+            val ketQua_332 = Intent()
+            ketQua_332.putExtra("TEN_KHOAN_CHI", tenKhoanChi_332)
+            ketQua_332.putExtra("SO_TIEN", soTien_332)
+            ketQua_332.putExtra("GHI_CHU", ghiChu_332)
+            setResult(RESULT_OK, ketQua_332)
             finish()
         }
 

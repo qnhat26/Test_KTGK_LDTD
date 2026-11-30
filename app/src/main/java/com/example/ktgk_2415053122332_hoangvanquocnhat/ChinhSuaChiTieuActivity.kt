@@ -24,6 +24,14 @@ class ChinhSuaChiTieuActivity : AppCompatActivity() {
             val ten_332 = binding.edtSuaTen332.text.toString().trim()
             val tien_332 = binding.edtSuaSoTien332.text.toString().toDoubleOrNull()
             val ghiChu_332 = binding.edtSuaGhiChu332.text.toString().trim()
+            if (ten_332.isBlank()) {
+                binding.edtSuaTen332.error = "Tên không được trống"
+                return@setOnClickListener
+            }
+            if (tien_332 == null || !tien_332.isFinite() || tien_332 <= 0) {
+                binding.edtSuaSoTien332.error = "Số tiền không hợp lệ"
+                return@setOnClickListener
+            }
             val ketQua_332 = Intent()
             ketQua_332.putExtra("TEN_KHOAN_CHI", ten_332)
             ketQua_332.putExtra("SO_TIEN", tien_332)
