@@ -1,5 +1,6 @@
 package com.example.ktgk_2415053122332_hoangvanquocnhat
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -56,13 +57,18 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+
     private fun xuLyXemChiTiet_332() {
         binding.btnXemChiTiet332.setOnClickListener {
-            Toast.makeText(
-                this,
-                "Chức năng xem chi tiết sẽ làm ở Câu 2",
-                Toast.LENGTH_SHORT
-            ).show()
+            val tenKhoanChi_332 = binding.edtTenKhoanChi332.text.toString().trim()
+            val soTien_332 = binding.edtSoTien332.text.toString().toDoubleOrNull()
+            val ghiChu_332 = binding.edtGhiChu332.text.toString().trim()
+
+            val intent_332 = Intent(this, ChiTietChiTieuActivity::class.java)
+            intent_332.putExtra("TEN_KHOAN_CHI", tenKhoanChi_332)
+            intent_332.putExtra("SO_TIEN", soTien_332)
+            intent_332.putExtra("GHI_CHU", ghiChu_332)
+            startActivity(intent_332)
         }
     }
 }
