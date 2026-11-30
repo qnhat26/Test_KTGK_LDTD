@@ -1,20 +1,68 @@
 package com.example.ktgk_2415053122332_hoangvanquocnhat
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-
+import com.example.ktgk_2415053122332_hoangvanquocnhat.databinding.ActivityMainBinding
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        supportActionBar?.title =
+            "Hoàng Văn Quốc Nhật - 2415053122332 - Quản lý chi tiêu cá nhân"
+
+        xuLyThemKhoanChi_332()
+        xuLyXemChiTiet_332()
+    }
+
+    private fun xuLyThemKhoanChi_332() {
+        binding.btnThemKhoanChi332.setOnClickListener {
+
+            val tenKhoanChi_332 =
+                binding.edtTenKhoanChi332.text.toString().trim()
+
+            val soTien_332 =
+                binding.edtSoTien332.text.toString().toDoubleOrNull()
+
+            val ghiChu_332 =
+                binding.edtGhiChu332.text.toString().trim()
+
+            if (tenKhoanChi_332.isBlank()) {
+                binding.edtTenKhoanChi332.error =
+                    "Tên khoản chi không được để trống"
+                return@setOnClickListener
+            }
+
+            if (soTien_332 == null ||
+                !soTien_332.isFinite() ||
+                soTien_332 <= 0
+            ) {
+                binding.edtSoTien332.error =
+                    "Số tiền phải lớn hơn 0"
+                return@setOnClickListener
+            }
+
+            Toast.makeText(
+                this,
+                "Thêm khoản chi thành công: $tenKhoanChi_332",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
+    private fun xuLyXemChiTiet_332() {
+        binding.btnXemChiTiet332.setOnClickListener {
+            Toast.makeText(
+                this,
+                "Chức năng xem chi tiết sẽ làm ở Câu 2",
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 }
