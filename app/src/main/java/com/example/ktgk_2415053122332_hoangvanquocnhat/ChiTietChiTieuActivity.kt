@@ -69,7 +69,11 @@ class ChiTietChiTieuActivity : AppCompatActivity() {
         enableEdgeToEdge()
         binding = ActivityChiTietChiTieuBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        supportActionBar?.title =
+            "Hoàng Văn Quốc Nhật - 2415053122332 - Quản lý chi tiêu cá nhân"
+
         hienThiChiTiet_332()
+
 
         binding.btnQuayLai332.setOnClickListener {
             val ketQua_332 = Intent()

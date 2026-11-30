@@ -50,6 +50,9 @@ class ChinhSuaChiTieuActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityChinhSuaChiTieuBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        supportActionBar?.title =
+            "Hoàng Văn Quốc Nhật - 2415053122332 - Quản lý chi tiêu cá nhân"
+
         hienThiDuLieuCu_332()
         xuLyLuu_332()
         xuLyHuy_332()
